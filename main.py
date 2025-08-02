@@ -8,35 +8,39 @@ pd.set_option('display.max_columns', None)
 pd.set_option('max_colwidth', None)
 
 movieData = pd.read_csv('./rotten_tomatoes_movies.csv')
-favMovie = ""
+favMovie = "Ferris Bueller's Day Off"
 
-
+print ("My favorite movie is " + favMovie)
 
 
 #Part 3 Investigate the data
-
+#print (movieData.head())
+#print(movieData["movie_title"])
 
 
 #Part 4 Filter data
 print("\nThe data for my favorite movie is:\n")
 #Create a new variable to store your favorite movie information
+favMovieBooleanList = movieData["movie_title"] == favMovie
+#print( favMovieBooleanList)
 
-
-
+favMovieData = movieData.loc[favMovieBooleanList]
+print (favMovieData)
 
 
 print("\n\n")
 
 #Create a new variable to store a new data set with a certain genre
+comedyMovieBooleanList = movieData["generes"].str.contains("Comedy")
+
+comedyMovieData = moviedata.loc[comedyMovieBooleanList]
 
 
-
-
-numOfMovies = 0
+numOfMovies = comedyMovieData.shape[0]
 
 print("We will be comparing " + favMovie +
-      " to other movies under the genre [X] in the data set.\n")
-print("There are " + str(numOfMovies) + " movies under the category [X].")
+      " to other movies under the genre Comedy in the data set.\n")
+print("There are " + str(numOfMovies) + " movies under the category Comedy.")
 
 print("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n")
 input("Press enter to see more information about how " + favMovie +
