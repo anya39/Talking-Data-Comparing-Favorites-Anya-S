@@ -31,9 +31,9 @@ print (favMovieData)
 print("\n\n")
 
 #Create a new variable to store a new data set with a certain genre
-comedyMovieBooleanList = movieData["generes"].str.contains("Comedy")
+comedyMovieBooleanList = movieData["genres"].str.contains("Comedy")
 
-comedyMovieData = moviedata.loc[comedyMovieBooleanList]
+comedyMovieData = movieData.loc[comedyMovieBooleanList]
 
 
 numOfMovies = comedyMovieData.shape[0]
@@ -48,7 +48,7 @@ input("Press enter to see more information about how " + favMovie +
 
 #Part 5 Describe data
 #min
-min = 0
+min = comedyMovieData["audience_rating"].min()
 print("The min audience rating of the data set is: " + str(min))
 print(favMovie + " is rated [X] points higher than the lowest rated movie.")
 print()
